@@ -46,6 +46,9 @@ class LinkedList():
         curr = self.head
         while curr != None:
             if curr.val == val:
+                if self.head == self.tail:
+                    self.head, self.tail = None, None
+                    return
                 # Delete head
                 if prev == None:
                     self.head = curr.next
@@ -55,32 +58,12 @@ class LinkedList():
                     self.tail = prev
                     prev.next = None
                     return
+                # Middle node
                 curr = curr.next
                 prev.next = curr
+                return 
             else:
                 prev = curr
                 curr = curr.next
 
         return "Value not found"
-
-ll = LinkedList()
-
-print("--- Test 1: Append to empty list ---")
-ll.append(10)
-ll.print() 
-# Expect: 10
-# Check: Is ll.head.val == 10? Is ll.tail.val == 10?
-
-print("\n--- Test 2: Append second element ---")
-ll.append(20)
-ll.print() 
-# Expect: 10, then 20
-
-print("\n--- Test 3: Prepend onto multi-element list ---")
-ll.prepend(5)
-ll.print() 
-# Expect: 5, then 10, then 20
-
-print("\n--- Test 4: Verify tail integrity ---")
-print("Head val:", ll.head.val) # Expect: 5
-print("Tail val:", ll.tail.val) # Expect: 20
