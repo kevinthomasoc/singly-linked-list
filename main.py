@@ -46,8 +46,14 @@ class LinkedList():
         curr = self.head
         while curr != None:
             if curr.val == val:
+                # Delete head
                 if prev == None:
                     self.head = curr.next
+                    return
+                # Delete tail
+                if curr.next == None:
+                    self.tail = prev
+                    prev.next = None
                     return
                 curr = curr.next
                 prev.next = curr
